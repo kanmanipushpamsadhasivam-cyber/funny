@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<title>Markerless AR Furniture</title>
+
+<script>
+
+let placed = false;
+
+AFRAME.registerComponent("place-object", {
+
+init: function () {
+
+const scene = this.el.sceneEl;
+
+scene.addEventListener("click", () => {
+
+if (placed) return;
+
+const reticle = document.querySelector("#reticle");
+
+const box = document.querySelector("#box");
+
+const position = reticle.getAttribute("position");
+
+box.setAttribute("position", position);
+
+box.setAttribute("visible", true);
+
+placed = true;
+
+});
+
+}
+
+});
+
+</script>
+
+</head>
+
+
+<body>
+
+
+<a-scene
+
+webxr="requiredFeatures: hit-test, local-floor"
+
+vr-mode-ui="enabled: false"
+
+renderer="colorManagement: true; physicallyCorrectLights"
+
+place-object>
+
+
+
+<!-- Camera -->
+
+<a-camera position="0 1.6 0"></a-camera>
+
+
+
+<!-- Reticle -->
+
+<a-ring
+
+id="reticle"
+
+position="0 0 -2"
+
+rotation="-90 0 0"
+
+radius-inner="0.05"
+
+radius-outer="0.06"
+
+color="green">
+
+</a-ring>
+
+
+
+<!-- Furniture -->
+
+<a-entity id="box" visible="false">
+
+<a-gltf-model
+
+src="Couch Large.glb"
+
+scale="0.5 0.5 0.5">
+
+</a-gltf-model>
+
+
+<a-text
+
+value="homemade furniture"
+
+position="0 1.2 0"
+
+align="center"
+
+color="yellow">
+
+</a-text>
+
+</a-entity>
+
+
+
+</a-scene>
+
+
+</body>
+</html>
